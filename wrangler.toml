@@ -1,0 +1,29 @@
+#:schema node_modules/wrangler/config-schema.json
+
+name = "elibrary-api"
+main = "src/index.ts"
+compatibility_date = "2025-05-13"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "elibrary-db"
+database_id = "63ba118e-abaa-46e1-9310-94048657b504"
+migrations_dir = "src/db/migrations"
+
+# R2 Bucket
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "elibrary-storage"
+
+# Cron Triggers - daily overdue check at midnight UTC
+[triggers]
+crons = ["0 0 * * *"]
+
+# Environment variables
+[vars]
+JWT_SECRET = "dev-secret-change-in-production"
+JWT_EXPIRES_IN = "86400"
+FINE_PER_DAY = "1000"
+MAX_BORROW_DAYS = "14"
